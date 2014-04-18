@@ -5,5 +5,14 @@ Getting Started
 ----------------
 
 * [Welcome to Bearcat] (wiki/Welcome-to-Bearcat)
-* [Installation] (wiki/Installation)
 * [HelloWorld of Bearcat] (wiki/HelloWorld-of-Bearcat)
+
+Reference
+------------------
+
+* [Preface] (wiki/Preface)
+* [Motivation] (wiki/Motivation)
+* [POJOs based development] (wiki/POJOs-based-development)
+* Core Technologies
+ - [IoC container] (wiki/IoC-container)  
+ - [Aspect Object Programming] (wiki/Aspect-Object-Programming)  
