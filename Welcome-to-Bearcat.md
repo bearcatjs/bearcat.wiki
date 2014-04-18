@@ -3,14 +3,14 @@ Bearcat is a POJOs based application framework which provides a lightweight cont
 ## Overview of the Bearcat
 Bearcat is a combination of a number of parts, every part is loosely coupled to each other, it includes:  
 
-* Core container  
+### Core container  
 The Core Container consists of the Core, Beans, Context modules.  
 
 The Core and Beans modules provide the fundamental parts of the framework, including the IoC and Dependency Injection features. The BeanFactory is a sophisticated implementation of the factory pattern. It removes the need for programmatic singletons and allows you to decouple the configuration and specification of dependencies from your actual program logic.  
 
 The Context module builds on the solid base provided by the Core and Beans modules, it inherits its features from the Beans module and resoure loader, applicationContext is its main object.  
 
-* AOP  
+### AOP  
 Bearcat provides AOP support based on the core container, it allows you to define, method-interceptors and pointcuts to cleanly decouple code that implements functionality that should be separated.  
 
 ## Features
