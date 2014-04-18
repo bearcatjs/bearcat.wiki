@@ -44,3 +44,8 @@ bearcat.start(function(){
    helloBearcat.hello();
 });
 ```
+
+* just run it
+```
+node app.js
+```
