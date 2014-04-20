@@ -61,9 +61,9 @@ Bean attribute will be wrapped into a [BeanDefinition](https://github.com/bearca
 * async : to specify whether the init method is async or not, by default it is false  
 * lazy : to specify whether current bean do not need to be preInstantiated, it will be instantiated when requested by the container, by default it is false  
 * args : the arguments dependency injection, it is an array, all of its elements will be wrapped into a [BeanWrapper](https://github.com/bearcatnode/bearcat/blob/master/lib/beans/support/beanWrapper.js), it has the following attributes  
-- name : the name of the dependency injection element  
-- type : when type is specified, it is a var dependency injection, you can pass argument into the ***getBean*** function  
-- value : the value to be injected  
-- ref : the name of the bean to be injected in the current container  
+  - name : the name of the dependency injection element  
+  - type : when type is specified, it is a var dependency injection, you can pass argument into the ***getBean*** function  
+  - value : the value to be injected  
+  - ref : the name of the bean to be injected in the current container  
 * proxy : to specify whether the bean need to be proxied or not, by default it is true. Proxy is needed when the bean can be intercepted by an AOP advice, however when the bean is infrastructural, it is unnecessary to be proxied.    
 * 
