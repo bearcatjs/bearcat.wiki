@@ -50,3 +50,93 @@ POJOs managed in Bearcat IoC container are called ***Beans***. These beans are c
 	}]
 }
 ```
+
+## Instantiating beans
+A bean definition essentially is a recipe for creating one or more objects. The container looks at the recipe for a named bean when asked, and uses the configuration metadata encapsulated by that bean definition to create (or acquire) an actual object.  
+
+### Instantiation with a constructor
+In Bearcat, instantiation with a constructor is quite easy, with JSON-based configuration metadata you can specify your bean class as follows:  
+```
+{
+	"id": "car"
+	"func": "car"
+}
+```
+
+### Instantiation using an instance factory method
+To use this mechanism, add the ***factoryBean*** attribute, specify the name of a bean in the current container that containers the instance method that is to be invoked to create the Object. Set the name of the factory method itself with the ***factoryMethod*** attribute.  
+```
+{
+	"id": "car",
+	"func": "car",
+	"factoryBean": "carFactory",
+	"factoryMethod": "createCar"
+}
+```
+
+carFactory.js
+```
+var Car = require('./car');
+
+var CarFactory = function() {}
+
+CarFactory.prototype.createCar = function() {
+	console.log('CarFactory createCar...');
+	return new Car();
+}
+
+module.exports = CarFactory;
+```
+
+## Dependencies
+Dependency injection (DI) is a process whereby objects define their dependencies, that is, the other objects they work with, only through constructor arguments, arguments to a factory method, or properties that are set on the object instance after it is constructed or returned from a factory method. The container then injects those dependencies when it creates the bean. This process is fundamentally the inverse, hence the name Inversion of Control (IoC), of the bean itself controlling the instantiation or location of its dependencies on its own by using direct construction of classes, or the Service Locator pattern.  
+Code is cleaner with the DI principle and decoupling is more effective when objects are provided with their dependencies. The object does not look up its dependencies, and does not know the location or class of the dependencies. As such, your classes become easier to test, in particular when the dependencies are on interfaces or abstract base classes, which allow for stub or mock implementations to be used in unit tests.  
+
+DI exists in two major variants, Constructor-based dependency injection and Setter-based dependency injection.  
+
+### Constructor-based dependency injection
+Constructor-based DI is accomplished by the container invoking a constructor with a number of arguments, each representing a dependency.  
+car.js
+```
+// the Car has a dependency on an Engine
+// a constructor so that the Bearcat container can inject an Engine
+var Car = function(engine) {
+	this.engine = engine;
+}
+
+Car.prototype.run = function() {
+	console.log('run car...');
+	this.engine.run();
+}
+
+module.exports = Car;
+```
+
+engine.js
+```
+var Engine = function() {}
+
+Engine.prototype.run = function() {
+	console.log('run engine...');
+}
+
+module.exports = Engine;
+```
+
+context.json
+```
+{
+	"name": "simple_inject_args",
+	"beans": [{
+		"id": "car",
+		"func": "car",
+		"args": [{
+			"name": "engine",
+			"ref": "engine"
+		}]
+	}, {
+		"id": "engine",
+		"func": "engine"
+	}]
+}
+```
