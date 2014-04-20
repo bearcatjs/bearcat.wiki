@@ -15,4 +15,5 @@ Reference
 * [POJOs based development](wiki/POJOs-based-development)
 * Core Technologies
  - [IoC container](wiki/IoC-container)  
- - [Aspect Object Programming](wiki/Aspect-Object-Programming)  
+ - [Aspect Object Programming](wiki/Aspect-Object-Programming) 
+* [Configuration metadata in details](wiki/Configuration-metadata-in-details) 

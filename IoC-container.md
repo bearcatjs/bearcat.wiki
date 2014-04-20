@@ -335,7 +335,7 @@ You can control not only the various dependencies and configuration values that 
 You can use ***scope*** attribute to specify the scope of the bean.  
 
 ### The singleton scope
-Only one shared instance of a singleton bean is managed, and all requests for beans with an id or ids matching that bean definition result in that one specific bean instance being returned by the Bearcat container.  
+Only one shared instance of a singleton bean is managed, and all requests for beans with an id or ids matching that bean definition result in that one specific bean instance being returned by the Bearcat container. The singleton beans will preInstantiate by default.  
 
 By default, scope is singleton  
 ```
@@ -581,4 +581,3 @@ module.exports = {
 ```
 
 in this example, bus has a parent bean car, and it will inherit the bean definition from car, therefore, bus has the num with value of 100 which is inherited from car.  
-
