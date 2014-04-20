@@ -223,3 +223,296 @@ use the ***type*** attribute to specify the var type to be injected into the con
 type can be ***Object***, ***Number***, ***Array***, ***Boolean***, ***Function***, ***String***  
 
 ### Properties-based dependency injection
+Properties-based DI is accomplished by the container setting properties dynamicly.  
+car.js
+```
+// the Car has a dependency on an Engine
+// in constructor specify the engine properties to null for V8 optimization
+var Car = function() {
+	this.engine = null;
+}
+
+Car.prototype.run = function() {
+	console.log('run car...');
+	this.engine.run();
+}
+
+module.exports = Car;
+```
+
+engine.js
+```
+var Engine = function() {}
+
+Engine.prototype.run = function() {
+	console.log('run engine...');
+}
+
+module.exports = Engine;
+```
+
+context.json
+```
+{
+	"name": "simple_inject_args",
+	"beans": [{
+		"id": "car",
+		"func": "car",
+		"props": [{
+			"name": "engine",
+			"ref": "engine"
+		}]
+	}, {
+		"id": "engine",
+		"func": "engine"
+	}]
+}
+```
+
+in context.json configuration metadata, use the ***props*** attribute to specify the Properties-based DI. In ***props*** attribute, use the ***name*** attribute to specify the name of the argument, and the ***ref*** attribute to specify the name of the bean in the current container. 
+
+like the [Constructor-based dependency injection](#constructor-based-dependency-injection), you can also specify to inject ***value*** into the properties.  
+
+inject value example:  
+car.js  
+```
+var Car = function() {
+	this.num = null;
+}
+
+Car.prototype.run = function() {
+	console.log('run car...');
+	return 'car ' + this.num;
+}
+
+module.exports = Car;
+```
+
+context.json  
+```
+{
+	"name": "simple_args_value",
+	"beans": [{
+		"id": "car",
+		"func": "car",
+		"props": [{
+			"name": "num",
+			"value": 100
+		}]
+	}]
+}
+```
+
+main.js
+```
+var car = bearcat.getBean('car');
+car.run(); // car 100
+``` 
+
+Note: there is no need for Properties-based dependency injection to inject var type into the properties  
+
+### Lazy-initialized beans  
+By default, ApplicationContext implementations eagerly create and configure all singleton beans as part of the initialization process. Generally, this pre-instantiation is desirable, because errors in the configuration or surrounding environment are discovered immediately, as opposed to hours or even days later. When this behavior is not desirable, you can prevent pre-instantiation of a singleton bean by marking the bean definition as lazy-initialized. A lazy-initialized bean tells the IoC container to create a bean instance when it is first requested, rather than at startup.  
+
+In JSON, this behavior is controlled by the ***lazy*** attribute, for example:  
+context.json
+```
+{
+	"name": "simple_lazy_init",
+	"beans": [{
+		"id": "car",
+		"func": "car",
+		"lazy": true
+	}]
+}
+```
+
+## Bean scopes
+When you create a bean definition, you create a recipe for creating actual instances of the class defined by that bean definition. The idea that a bean definition is a recipe is important, because it means that, as with a class, you can create many object instances from a single recipe.  
+
+You can control not only the various dependencies and configuration values that are to be plugged into an object that is created from a particular bean definition, but also the scope of the objects created from a particular bean definition.  
+
+You can use ***scope*** attribute to specify the scope of the bean.  
+
+### The singleton scope
+Only one shared instance of a singleton bean is managed, and all requests for beans with an id or ids matching that bean definition result in that one specific bean instance being returned by the Bearcat container.  
+
+By default, scope is singleton  
+```
+{
+	"name": "simple",
+	"beans": [{
+		"id": "car",
+		"func": "car",
+		"scope": "singleton"
+	}]
+}
+```
+
+main.js
+```
+var car1 = bearcat.getBean('car');
+var car2 = bearcat.getBean('car');
+// car2 is exactly the same instance as car1
+```
+
+### The prototype scope
+The non-singleton, prototype scope of bean deployment results in the creation of a new bean instance every time a request for that specific bean is made. That is, the bean is injected into another bean or you request it through a getBean() method call on the container. As a rule, use the prototype scope for all stateful beans and the singleton scope for stateless beans.  
+
+```
+{
+	"name": "simple",
+	"beans": [{
+		"id": "car",
+		"func": "car",
+		"scope": "prototype"
+	}]
+}
+```
+
+main.js
+```
+var car1 = bearcat.getBean('car');
+var car2 = bearcat.getBean('car');
+// car2 is not the same instance as car1
+```
+
+## Customizing the nature of a bean
+### Lifecycle callbacks
+To interact with the container's management of the bean lifecycle, you can add ***init*** and ***destroy*** method with the attribute ***init*** and ***destroy***.  
+
+#### Initialization method
+car.js
+```
+var Car = function() {
+	this.num = 0;
+}
+
+Car.prototype.init = function() {
+	console.log('init car...');
+	this.num = 1;
+	return 'init car';
+}
+
+Car.prototype.run = function() {
+	console.log('run car...');
+	return 'car ' + this.num;
+}
+
+module.exports = Car;
+```
+
+context.json
+```
+{
+	"name": "simple_init_method",
+	"beans": [{
+		"id": "car",
+		"func": "car",
+		"scope": "prototype",
+		"init": "init"
+	}]
+}
+```
+
+when car is requested by ***getBean*** invoke, init method will be called to do some init actions  
+
+#### Destruction method
+car.js
+```
+var Car = function() {
+
+}
+
+Car.prototype.destroy = function() {
+	console.log('destroy car...');
+	return 'destroy car';
+}
+
+Car.prototype.run = function() {
+	console.log('run car...');
+	return 'car';
+}
+
+module.exports = Car;
+```
+
+context.json
+```
+{
+	"name": "simple_destroy_method",
+	"beans": [{
+		"id": "car",
+		"func": "car",
+		"destroy": "destroy"
+	}]
+}
+```
+
+#### Async Initialization method
+In Node, almost everything is async, so async initialization is quite common.  
+When async initialization is required, use the ***async*** attribute to specify a async initialization method and in the function method, call ***cb*** callback function to end the async init action.  
+When multiple async initializations are required, use the ***order*** attribute to specify the order of the bean initialization.  
+
+car.js
+```
+var Car = function() {
+	this.num = 0;
+}
+
+Car.prototype.init = function() {
+	console.log('init car...');
+	this.num = 1;
+	return 'init car';
+}
+
+Car.prototype.run = function() {
+	console.log('run car...');
+	return 'car ' + this.num;
+}
+
+module.exports = Car;
+```
+
+wheel.js
+```
+var Wheel = function() {}
+
+Wheel.prototype.init = function(cb) {
+	console.log('init wheel...');
+	setTimeout(function() {
+		console.log('asyncInit setTimeout');
+		cb();
+	}, 1000);
+}
+
+Wheel.prototype.run = function() {
+	console.log('run wheel...');
+	return 'wheel';
+}
+
+module.exports = Wheel;
+```
+
+contxt.json
+```
+{
+	"name": "simple_async_init",
+	"beans": [{
+		"id": "car",
+		"func": "car",
+		"init": "init",
+		"order": 2
+	}, {
+		"id": "wheel",
+		"func": "wheel",
+		"async": true,
+		"init": "init",
+		"order": 1
+	}]
+}
+```
+
+in this example, wheel has an async initialization method and must be init before car, so besides set the ***async*** attribute to true, should set the ***order*** attribute to to smaller than the car's.  
+
+## Bean definition inheritance
