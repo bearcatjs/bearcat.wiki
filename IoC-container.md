@@ -92,7 +92,7 @@ module.exports = CarFactory;
 Dependency injection (DI) is a process whereby objects define their dependencies, that is, the other objects they work with, only through constructor arguments, arguments to a factory method, or properties that are set on the object instance after it is constructed or returned from a factory method. The container then injects those dependencies when it creates the bean. This process is fundamentally the inverse, hence the name Inversion of Control (IoC), of the bean itself controlling the instantiation or location of its dependencies on its own by using direct construction of classes, or the Service Locator pattern.  
 Code is cleaner with the DI principle and decoupling is more effective when objects are provided with their dependencies. The object does not look up its dependencies, and does not know the location or class of the dependencies. As such, your classes become easier to test, in particular when the dependencies are on interfaces or abstract base classes, which allow for stub or mock implementations to be used in unit tests.  
 
-DI exists in two major variants, Constructor-based dependency injection and Setter-based dependency injection.  
+DI exists in two major variants, Constructor-based dependency injection and Properties-based dependency injection.  
 
 ### Constructor-based dependency injection
 Constructor-based DI is accomplished by the container invoking a constructor with a number of arguments, each representing a dependency.  
@@ -140,3 +140,86 @@ context.json
 	}]
 }
 ```
+in context.json configuration metadata, use the ***args*** attribute to specify the Constructor-based DI. In ***args*** attribute, use the ***name*** attribute to specify the name of the argument, and the ***ref*** attribute to specify the name of the bean in the current container.  
+
+Besides inject a bean into the constructor, you can specify to inject ***value*** or ***var*** into the constructor.  
+
+inject value example:  
+car.js  
+```
+var Car = function(num) {
+	this.num = num;
+}
+
+Car.prototype.run = function() {
+	console.log('run car...');
+	return 'car ' + this.num;
+}
+
+module.exports = Car;
+```
+
+context.json  
+```
+{
+	"name": "simple_args_value",
+	"beans": [{
+		"id": "car",
+		"func": "car",
+		"args": [{
+			"name": "num",
+			"value": 100
+		}]
+	}]
+}
+```
+
+main.js
+```
+var car = bearcat.getBean('car');
+car.run(); // car 100
+``` 
+
+use the ***value*** attribute to specify the value to be injected into the constructor with the argument named ***num***  
+
+inject var example:  
+car.js
+```
+var Car = function(num) {
+	this.num = num;
+}
+
+Car.prototype.run = function() {
+	console.log('run car...');
+	return 'car ' + this.num;
+}
+
+module.exports = Car;
+```
+
+context.json
+```
+{
+	"name": "simple_args_type",
+	"beans": [{
+		"id": "car",
+		"func": "car",
+		"scope": "prototype",
+		"args": [{
+			"name": "num",
+			"type": "Number"
+		}]
+	}]
+}
+```
+
+main.js
+```
+var car = bearcat.getBean('car', 100);
+car.run(); // car 100
+``` 
+
+use the ***type*** attribute to specify the var type to be injected into the constructor with the argument named ***num***  
+type can be ***Object***, ***Number***, ***Array***, ***Boolean***, ***Function***, ***String***  
+
+### Properties-based dependency injection
