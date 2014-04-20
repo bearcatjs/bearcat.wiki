@@ -65,5 +65,9 @@ Bean attribute will be wrapped into a [BeanDefinition](https://github.com/bearca
   - type : when type is specified, it is a var dependency injection, you can pass argument into the ***getBean*** function  
   - value : the value to be injected  
   - ref : the name of the bean to be injected in the current container  
+* props : the properties dependency injection, it is the same as args
+* factoryArgs : the factory arguments dependency injection, it is the same as args    
 * proxy : to specify whether the bean need to be proxied or not, by default it is true. Proxy is needed when the bean can be intercepted by an AOP advice, however when the bean is infrastructural, it is unnecessary to be proxied.    
-* 
+* aop : to specify the bean is an ***aspect*** that defines pointcut and advice, it is an array.  
+  - pointcut : defines the pointcut expression  
+  - advice : defines the advice method matches the pointcut
