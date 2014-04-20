@@ -516,3 +516,69 @@ contxt.json
 in this example, wheel has an async initialization method and must be init before car, so besides set the ***async*** attribute to true, should set the ***order*** attribute to to smaller than the car's.  
 
 ## Bean definition inheritance
+A bean definition can contain a lot of configuration information, including constructor arguments, property values, and container-specific information such as initialization method, static factory method name, and so on. A child bean definition inherits configuration data from a parent definition. The child definition can override some values, or add others, as needed. Using parent and child bean definitions can save a lot of typing. Effectively, this is a form of templating.  
+
+In Bearcat, use the ***parent*** to specify the parent bean to inherit the bean definition.  
+
+bus.js
+```
+var Bus = function(engine, wheel, num) {
+	this.engine = engine;
+	this.wheel = wheel;
+	this.num = num;
+}
+
+Bus.prototype.run = function() {
+	return 'bus ' + this.num;
+}
+
+module.exports = {
+	func: Bus,
+	id: "bus",
+	parent: "car",
+	args: [{
+		name: "engine",
+		ref: "engine"
+	}, {
+		name: "wheel",
+		ref: "wheel"
+	}]
+};
+```
+
+car.js
+```
+var n = 1;
+
+var Car = function(engine, wheel, num) {
+	this.engine = engine;
+	this.wheel = wheel;
+	this.num = num;
+	n++;
+};
+
+Car.prototype.run = function() {
+	this.engine.start();
+	this.wheel.run();
+	console.log(this.num);
+}
+
+module.exports = {
+	func: Car,
+	id: "car",
+	args: [{
+		name: "engine",
+		ref: "engine"
+	}, {
+		name: "num",
+		value: 100
+	}, {
+		name: "wheel",
+		ref: "wheel"
+	}],
+	order: 1
+};
+```
+
+in this example, bus has a parent bean car, and it will inherit the bean definition from car, therefore, bus has the num with value of 100 which is inherited from car.  
+
