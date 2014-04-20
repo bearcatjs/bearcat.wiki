@@ -58,8 +58,8 @@ Bean attribute will be wrapped into a [BeanDefinition](https://github.com/bearca
 * factoryBean : the name of the factory bean for the bean's instantiation  
 * factoryMethod : the factory method of the factory bean  
 * scope : scope can be [singleton](https://github.com/bearcatnode/bearcat/wiki/IoC-container#the-singleton-scope) or [prototype](https://github.com/bearcatnode/bearcat/wiki/IoC-container#the-prototype-scope), by default it is singleton  
-* async : to specify whether the init method is async or not, by default it is false  
-* lazy : to specify whether current bean do not need to be preInstantiated, it will be instantiated when requested by the container, by default it is false  
+* async : specify whether the init method is async or not, by default it is false  
+* lazy : specify whether current bean do not need to be preInstantiated, it will be instantiated when requested by the container, by default it is false  
 * args : the arguments dependency injection, it is an array, all of its elements will be wrapped into a [BeanWrapper](https://github.com/bearcatnode/bearcat/blob/master/lib/beans/support/beanWrapper.js), it has the following attributes  
   - name : the name of the dependency injection element  
   - type : when type is specified, it is a var dependency injection, you can pass argument into the ***getBean*** function  
@@ -67,7 +67,15 @@ Bean attribute will be wrapped into a [BeanDefinition](https://github.com/bearca
   - ref : the name of the bean to be injected in the current container  
 * props : the properties dependency injection, it is the same as args
 * factoryArgs : the factory arguments dependency injection, it is the same as args    
-* proxy : to specify whether the bean need to be proxied or not, by default it is true. Proxy is needed when the bean can be intercepted by an AOP advice, however when the bean is infrastructural, it is unnecessary to be proxied.    
+* proxy : specify whether the bean need to be proxied or not, by default it is true. Proxy is needed when the bean can be intercepted by an AOP advice, however when the bean is infrastructural, it is unnecessary to be proxied.    
 * aop : to specify the bean is an ***aspect*** that defines pointcut and advice, it is an array.  
   - pointcut : defines the pointcut expression  
   - advice : defines the advice method matches the pointcut
+
+### Context attribute
+Context attribute is written in context.json like file  
+
+* name : specify the name of the project or library  
+* beans : specify the beans metadata definitions to be managed in the container  
+* scan : scan paths for auto-wired code-based metadata beans  
+* dependencies : specify the beans from the dependency module to be managed in the container  
