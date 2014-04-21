@@ -32,4 +32,4 @@ node app.js env=prod
 NODE_ENV=prod node app.js
 ```
 
-by default, the env is **dev***
+by default, the env is ***dev***
