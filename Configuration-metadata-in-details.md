@@ -71,6 +71,7 @@ Bean attribute will be wrapped into a [BeanDefinition](https://github.com/bearca
 * aop : to specify the bean is an ***aspect*** that defines pointcut and advice, it is an array.  
   - pointcut : defines the pointcut expression  
   - advice : defines the advice method matches the pointcut
+  - runtime : set to true to specify that target method arguments will be passed to this advice  
 
 ### Context attribute
 Context attribute is written in context.json like file  

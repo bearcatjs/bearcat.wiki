@@ -16,4 +16,5 @@ Reference
 * Core Technologies
  - [IoC container](wiki/IoC-container)  
  - [Aspect Object Programming](wiki/Aspect-Object-Programming) 
+ - [Consistent configuration](wiki/Consistent-configuration) 
 * [Configuration metadata in details](wiki/Configuration-metadata-in-details) 

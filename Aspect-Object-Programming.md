@@ -20,7 +20,7 @@ Bearcat supports ***Before advice***, ***After returning advice*** and ***Around
 
 ## Declaring an aspect
 In Bearcat, an aspect is also a simple POJO, it is treated the same as other POJOs managed by Bearcat, so you can inject other beans into an aspect quite easyly.  
-In an aspect, you should define advices, you can refer to [declaring an advice part]()  
+In an aspect, you should define advices, you can refer to [declaring an advice part](#declaring-an-advice)  
 
 ## Declaring an advice
 advice is a function in an aspect, advice function's last argument must be a ***next*** callback function to tell the AOP framework the end of the current advice execution.   
