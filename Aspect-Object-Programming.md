@@ -19,7 +19,7 @@ Types of advice:
 Bearcat supports ***Before advice***, ***After returning advice*** and ***Around advice***, since throwing an exception is not a best practise in Node.js.
 
 ## Declaring an aspect
-In Bearcat, an aspect is also a simple POJO, it is treated the same as other POJOs managed by Bearcat, so you can inject other beans into an aspect quite easy.  
+In Bearcat, an aspect is also a simple POJO, it is treated the same as other POJOs managed by Bearcat, so you can inject other beans into an aspect quite easyly.  
 In an aspect, you should define advices, you can refer to [declaring an advice part]()  
 
 ## Declaring an advice
@@ -87,3 +87,29 @@ the following pointcut expression will matches:
 ```
 
 ## Runtime support
+when an advice is defined to be runtime, target method arguments will be passed to this advice.  
+***before advice*** and ***around advice*** can be defined to be runtime, while ***after advice*** is actually runtime.  
+To use this feature, you can use the ***runtime*** attribute and set to be true  
+```
+"runtime": true
+```
+
+### before advice (runtime)
+```
+Aspect.prototype.doBeforeRuntime = function(num, next) {
+	console.log('Aspect doBeforeRuntime ' + num);
+	next();
+}
+``` 
+
+### around advice (runtime)
+```
+Aspect.prototype.doAroundRuntime = function(target, method, num, next) {
+	console.log('Aspect doAroundRuntime before ' + num);
+	target[method](num, function(err, r) {
+
+		console.log('Aspect doAroundRuntime after ' + r);
+		next(err, r + 100);
+	});
+}
+```
