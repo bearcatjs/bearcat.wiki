@@ -16,4 +16,74 @@ Types of advice:
 * After throwing advice: Advice to be executed if a method exits by throwing an exception.  
 * Around advice: Advice that surrounds a join point such as a method invocation. This is the most powerful kind of advice. Around advice can perform custom behavior before and after the method invocation. It is also responsible for choosing whether to proceed to the join point or to shortcut the advised method execution by returning its own return value or throwing an exception.  
 
-Bearcat supports Before advice, After returning advice and Around advice, since throwing an exception is not a best practise in Node.js  
+Bearcat supports ***Before advice***, ***After returning advice*** and ***Around advice***, since throwing an exception is not a best practise in Node.js.
+
+## Declaring an aspect
+In Bearcat, an aspect is also a simple POJO, it is treated the same as other POJOs managed by Bearcat, so you can inject other beans into an aspect quite easy.  
+In an aspect, you should define advices, you can refer to [declaring an advice part]()  
+
+## Declaring an advice
+advice is a function in an aspect, advice function's last argument must be a ***next*** callback function to tell the AOP framework the end of the current advice execution.   
+In configuration metadata, you can use the ***advice*** attribute to specify the name of the advice in the current aspect.   
+```
+"advice": "doBefore"
+```
+
+### Before advice
+```
+Aspect.prototype.doBefore = function(next) {
+	console.log('Aspect doBefore');
+	next();
+}
+```
+
+### After advice
+after advice is equal to after returning advice in Bearcat.  
+the joint point method execution callback return arguments will be passed to after advice.  
+```
+Aspect.prototype.doAfter = function(err, r, next) {
+	console.log('Aspect doAfter ' + r);
+	next();
+}
+```
+
+### Around advice
+in around advice, target object and target method will be passed as arguments.  
+```
+Aspect.prototype.doAround = function(target, method, next) {
+	console.log('Aspect doAround before');
+	target[method](function(err, r) {
+
+		console.log('Aspect doAround after ' + r);
+		next(err, r + 100);
+	});
+}
+```
+
+## Declaring a pointcut
+Recall that pointcuts determine join points of interest, and thus enable us to control when advice executes. In Bearcat, a pointcut declaration has two parts: a prefix declaring the type of advice, and a pointcut expression that determines exactly which method executions we are interested in.  
+Pointcut is declared in configuration metadata under the ***pointcut*** attribute  
+```
+"pointcut": "before:.*?runBefore"
+```
+
+the prefix should be ***before***, ***after*** and ***around*** corresponding to before advice, after advice and around advice.  
+
+after the prefix it is a ***:*** separator.  
+
+after the separator, it is the pointcut expression which matches the target method  
+the pointcut expression is actually a regexp expression  
+the target method has the following signature:  
+```
+id.method
+```
+***id*** is the bean id of the target  
+***method*** is the method name of the target  
+
+therefore, when target object is a bean named with id ***car*** and has the method named ***runBefore***  
+the following pointcut expression will matches:  
+```
+"pointcut": "before:.*?runBefore"
+```
+
+## Runtime support
