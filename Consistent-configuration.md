@@ -17,10 +17,10 @@ then in config.json file you can define ***car.num*** with the specific value
 
 ## Environment configuration
 In Bearcat, you can write different environment configurations in the following structure:  
-- config  
-	- dev  
+-- config  
+	-- dev  
 		car.json  
-	- prod  
+	-- prod  
 		car.json  
 car.js  
 context.json  
