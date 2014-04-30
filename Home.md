@@ -11,7 +11,6 @@ Reference
 ------------------
 
 * [Preface](wiki/Preface)
-* [Motivation](wiki/Motivation)
 * [POJOs based development](wiki/POJOs-based-development)
 * Core Technologies
  - [IoC container](wiki/IoC-container)  
