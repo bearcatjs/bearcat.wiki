@@ -32,7 +32,7 @@ Bearcat provides AOP support based on the core container, it allows you to defin
 ### Powerful
 
 * Good reference materials: full docs, many examples includes [web todo](https://github.com/bearcatnode/todo), [realtime app](https://github.com/bearcatnode/chatofpomelo-websocket)
-* well-tested: test cases coverage is over 95%
+* well-tested: test cases [coverage](http://bearcatnode.github.io/bearcat/coverage.html) is over 95%
 
 ### Extensible
 * Custom features: you can add custom codes to container
