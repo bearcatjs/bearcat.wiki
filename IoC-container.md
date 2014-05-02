@@ -64,7 +64,7 @@ In Bearcat, instantiation with a constructor is quite easy, with JSON-based conf
 ```
 
 ### Instantiation using an instance factory method
-To use this mechanism, add the ***factoryBean*** attribute, specify the name of a bean in the current container that containers the instance method that is to be invoked to create the Object. Set the name of the factory method itself with the ***factoryMethod*** attribute.  
+To use this mechanism, add the ***factoryBean*** attribute, specify the name of a bean in the current container and the instance method that is to be invoked to create the Object. Set the name of the factory method itself with the ***factoryMethod*** attribute.  
 ```
 {
 	"id": "car",
