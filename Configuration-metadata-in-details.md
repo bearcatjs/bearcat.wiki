@@ -53,7 +53,7 @@ Bean attribute will be wrapped into a [BeanDefinition](https://github.com/bearca
 * id : the unique bean name in the current container, for container to lookup  
 * func : the constructor function for the bean  
 * order : the order of instantiation when it is a singleton bean  
-* init : init method which will be invoked after constructor function, init can async  
+* init : init method which will be invoked after constructor function, init can be async  
 * destroy : destroy method which will be invoked when the container gracefully shutdown, beans need to be destroyed  
 * factoryBean : the name of the factory bean for the bean's instantiation  
 * factoryMethod : the factory method of the factory bean  
