@@ -269,7 +269,7 @@ context.json
 }
 ```
 
-in context.json configuration metadata, use the ***props*** attribute to specify the Properties-based DI. In ***props*** attribute, use the ***name*** attribute to specify the name of the argument, and the ***ref*** attribute to specify the name of the bean in the current container. 
+in context.json configuration metadata, use the ***props*** attribute to specify the Properties-based DI. In ***props*** attribute, use the ***name*** attribute to specify the name of the properties, and the ***ref*** attribute to specify the name of the bean in the current container. 
 
 like the [Constructor-based dependency injection](#constructor-based-dependency-injection), you can also specify to inject ***value*** into the properties.  
 
