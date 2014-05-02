@@ -4,7 +4,7 @@ Aspect-Oriented Programming (AOP) complements Object-Oriented Programming (OOP) 
 ## AOP concepts
 * Aspect: a modularization of a concern that cuts across multiple classes. Transaction management is a good example of a crosscutting concern in enterprise Node.js applications.  
 * Join point: a point during the execution of a program, such as the execution of a method or the handling of an exception.  
-* Advice: action taken by an aspect at a particular join point. Different types of advice include "around," "before" and "after" advice.   
+* Advice: action taken by an aspect at a particular join point. Different types of advice include "around",  "before" and "after" advice.   
 * Pointcut: a predicate that matches join points. Advice is associated with a pointcut expression and runs at any join point matched by the pointcut (for example, the execution of a method with a certain name).   
 * Target object: object being advised by one or more aspects.  
 * AOP proxy: an object created by the AOP framework in order to implement the aspect contracts (advise method executions and so on).  
@@ -19,7 +19,7 @@ Types of advice:
 Bearcat supports ***Before advice***, ***After returning advice*** and ***Around advice***, since throwing an exception is not a best practise in Node.js.
 
 ## Declaring an aspect
-In Bearcat, an aspect is also a simple POJO, it is treated the same as other POJOs managed by Bearcat, so you can inject other beans into an aspect quite easyly.  
+In Bearcat, an aspect is also a simple POJO, it is treated the same as other POJOs managed by Bearcat, so you can inject other beans into an aspect quite easily.  
 In an aspect, you should define advices, you can refer to [declaring an advice part](#declaring-an-advice)  
 
 ## Declaring an advice
