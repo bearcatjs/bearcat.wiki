@@ -15,5 +15,5 @@
  - [一致性配置](一致性配置) 
 * [配置元数据详解](配置元数据详解) 
 * Bearcat 实战
- - [web mvc todo](wiki/web-mvc-todo-chinese)  
- - [实时app chatofpomelo](wiki/realtime-app-chatofpomelo-chinese)  
+ - [web mvc todo](web-mvc-todo-chinese)  
+ - [实时app chatofpomelo](realtime-app-chatofpomelo-chinese)  
