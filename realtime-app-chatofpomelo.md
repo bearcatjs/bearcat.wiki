@@ -2,6 +2,8 @@
 Pomelo is a fast, scalable game server framework for node.js. It provides the basic development framework and many related components, including libraries and tools. Pomelo is also suitable for real-time web applications; its distributed architecture makes pomelo scale better than other real-time web frameworks.  
 With [Bearcat](https://github.com/bearcatnode/bearcat), developing real-time app with pomelo will be easier, faster and more maintainable.  
 
+Let's start our Bearcat in action tutorial series -- realtime app chatofpomelo
+
 ## Warm up
 Pomelo abstracts ***handler*** that handles client request and ***remote*** that handles remote rpc calls, both of these can be wrapped into simple POJOs, and then become simple, reuseable and maintainable.  
 
