@@ -14,6 +14,8 @@
  - [面向切面编程](面向切面编程) 
  - [一致性配置](一致性配置) 
 * [配置元数据详解](配置元数据详解) 
+* [DAO 数据访问](Data-access-chinese)
+* [Remote 服务](Remote-service-chinese)
 * Bearcat 实战
  - [web mvc todo](web-mvc-todo-chinese)  
  - [实时app chatofpomelo](realtime-app-chatofpomelo-chinese)  
