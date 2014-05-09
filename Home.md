@@ -17,6 +17,8 @@ Reference
  - [Aspect Object Programming](wiki/Aspect-Object-Programming) 
  - [Consistent configuration](wiki/Consistent-configuration) 
 * [Configuration metadata in details](wiki/Configuration-metadata-in-details) 
+* [Data access](wiki/Data-access)
+* [Remote service](wiki/Remote-service)
 * Bearcat In Action
- - [web mvc todo](wiki/web-mvc-todo)  
- - [realtime app chatofpomelo](wiki/realtime-app-chatofpomelo)  
+ - [Web mvc todo](wiki/web-mvc-todo)  
+ - [Realtime app chatofpomelo](wiki/realtime-app-chatofpomelo)  
