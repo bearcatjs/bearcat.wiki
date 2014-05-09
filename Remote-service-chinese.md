@@ -1,16 +1,16 @@
-## Overview
-Bearcat provides remote support for handling rpc remote service, it is support by [Bearcat-remote](https://github.com/bearcatnode/bearcat-remote)
+## 概述
+Bearcat 提供了remote支持用于处理rpc remote服务, 它由[Bearcat-remote](https://github.com/bearcatnode/bearcat-remote)支持  
 
 ## Bearcat-remote
-Bearcat-remote provides rpc remote support wrapped on [Bearcat](https://github.com/bearcatnode/bearcat) and rpc library like [dnode](https://github.com/substack/dnode). It makes it easy to use rpc remote in node.js.  
+Bearcat-remote 提供了 rpc remote 支持, 封装了 [Bearcat](https://github.com/bearcatnode/bearcat) and rpc 库比如 [dnode](https://github.com/substack/dnode). 使得在node.js中使用rpc remote非常容易.  
 
-## Install
+## 安装
 
 ```
 npm install bearcat-remote --save
 ```
 
-## Add context.json configuration metadata
+## 添加 context.json 元数据配置
 
 ```
 {
@@ -23,9 +23,9 @@ npm install bearcat-remote --save
 
 ## rpc remote
 
-### Exposing services using dnode
-* Exporting the service using the ***dnodeServiceExporter***
-Of cource, we first have to set up our service in Bearcat IoC container:  
+### 使用dnode暴露remote服务
+* 使用***dnodeServiceExporter***导出remote服务
+当然, 首先我们需要在Bearcat IoC容器中定义自己的service:  
 
 remoteService.js  
 ```
@@ -48,7 +48,7 @@ module.exports = remoteService;
 }
 ```
 
-Next we’ll have to expose our service using the dnodeServiceExporter:  
+接下来, 我们通过 dnodeServiceExporter 来导出service为remote  
 
 ```
 {
@@ -67,8 +67,8 @@ Next we’ll have to expose our service using the dnodeServiceExporter:
 }
 ```
 
-* Linking in the service at the client
-Exposing our service using the dnodeDynamicProxy:  
+* 客户端连接remote service
+使用dnodeDynamicProxy设置客户端代理来连接remote service:  
 
 ```
 {
@@ -90,7 +90,7 @@ Exposing our service using the dnodeDynamicProxy:
 }
 ```  
 
-### Startup Bearcat and run it
+### 启动 Bearcat 跑起来
 
 ```
 var Bearcat = require('bearcat');
