@@ -59,6 +59,8 @@ Bean attribute will be wrapped into a [BeanDefinition](https://github.com/bearca
 * factoryMethod : the factory method of the factory bean  
 * scope : scope can be [singleton](https://github.com/bearcatnode/bearcat/wiki/IoC-container#the-singleton-scope) or [prototype](https://github.com/bearcatnode/bearcat/wiki/IoC-container#the-prototype-scope), by default it is singleton  
 * async : specify whether the init method is async or not, by default it is false  
+* abstract : specify a bean to be abstract, do not need to be instantiated, by default it is false   
+* parent : specify the inheritance relationship between beans, the child bean will inherit the method in parent bean's prototype that child bean does not have, the value is the parent bean id   
 * lazy : specify whether current bean do not need to be preInstantiated, it will be instantiated when requested by the container, by default it is false  
 * args : the arguments dependency injection, it is an array, all of its elements will be wrapped into a [BeanWrapper](https://github.com/bearcatnode/bearcat/blob/master/lib/beans/support/beanWrapper.js), it has the following attributes  
   - name : the name of the dependency injection element  
