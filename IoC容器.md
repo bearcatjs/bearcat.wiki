@@ -518,6 +518,7 @@ contxt.json
 bean 定义包含很多配置信息, 包含构造函数参数, 对象属性的值, 容器特定属性比如初始化init方法, 工厂方法等等. 一个子bean定义可以继承在父bean定义. 子bean定义可以覆盖一些值, 添加另外一些值. 使用bean定义继承可以节省很多事情, 这其实是模板的一种方式.  
 
 在Bearcat中, 使用 ***parent*** 来指定父bean定义来继承bean定义.  
+除了bean定义的继承, 子bean还会继承父bean prototype里面所没有的方法.  
 
 bus.js
 ```
@@ -580,3 +581,5 @@ module.exports = {
 ```
 
 在这个例子中, bus 有一个父亲bean car, bus 会继承 car 的 bean 定义, 因此, bus 的 num 的值是100, 这个是从 car 继承而来的.  
+## 抽象 bean
+当一个bean被标记为是抽象的, 意味着该bean的定义被作为子bean们的模板. 它是抽象的, 不能够被 ***getBean*** 方法调用得到bean实例, 你可以通过 ***bearcat.getFunction*** 方法得到bean的构造函数来处理子bean继承的问题. 类似的, 容器在通过内部 preInstantiateSingletons() 启动的时候也会忽略抽象的bean.  
