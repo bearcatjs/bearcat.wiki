@@ -11,7 +11,7 @@
 	func: "..."
 }
 ```
-***id*** 属性是一个字符串, 用于唯一标识所描述的bean定义. ***func*** 属性定义了该bean所对应的构造函数  
+***id*** 属性是一个字符串, 用于唯一标识所描述的bean定义. ***func*** 属性定义了该bean所对应的构造函数, func 有两种配置风格, 具体可以参见[bearcat func](https://github.com/bearcatnode/bearcat/wiki/%E9%85%8D%E7%BD%AE%E5%85%83%E6%95%B0%E6%8D%AE%E8%AF%A6%E8%A7%A3#%E9%85%8D%E7%BD%AE%E9%A3%8E%E6%A0%BC)  
 (这里bean指的是Bearcat所管理的对象)  
 
 ## 初始化容器

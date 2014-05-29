@@ -11,7 +11,7 @@ The following example shows the basic structure of JSON-based configuration meta
 	func: "..."
 }
 ```
-The ***id*** attribute is a string that you use to indentify the individual bean definition. The ***func*** attribute defines the constructor function for this bean  
+The ***id*** attribute is a string that you use to indentify the individual bean definition. The ***func*** attribute defines the constructor function for this bean, ***func*** can be written in two styles, you can refer to [bearcat func](https://github.com/bearcatnode/bearcat/wiki/Configuration-metadata-in-details#configuration-style) for more information    
 
 ## Instantiating a container
 Instantiating a Bearcat IoC container is straightforward. Just pass the configuration metadata defined paths to ***bearcat.createApp*** factory function  
