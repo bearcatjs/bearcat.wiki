@@ -149,3 +149,47 @@ SimpleService.prototype.testMethodTransaction = function(cb, txStatus) {
 ## 多表联合查询 
 当查询的时候, 默认情况下映射的domain对象就是你给[domainDaoSupport.initConfig](http://bearcatnode.github.io/bearcat-dao/domainDaoSupport.js.html#initConfig)方法传入的domain
 在[domainDaoSupport.getList](http://bearcatnode.github.io/bearcat-dao/domainDaoSupport.js.html#getList)和[domainDaoSupport.getListByWhere](http://bearcatnode.github.io/bearcat-dao/domainDaoSupport.js.html#getListByWhere)方法中, 你可以在 options 参数中传入多表查询特定的domain来支持多表查询时的O/R mapping. domain 对象和[init domain](https://github.com/bearcatnode/bearcat-dao#domain-definition)几乎一样, 除了 ***key*** 是用来作为domain的缓存key, 并且不想要指定 ***tableName***
+
+## 与[pomelo-sync](https://github.com/NetEase/pomelo-sync)结合使用
+在[pomelo](https://github.com/NetEase/pomelo) 里你可以便捷的使用[pomelo-sync-plugin](https://github.com/NetEase/pomelo-sync-plugin)
+
+更新 package.json
+```
+npm install pomelo-sync-plugin --save
+```
+
+更新 app.js  
+```
+var sync = require('pomelo-sync-plugin');
+app.use(sync, {sync: {path:__dirname + '/app/dao/mapping', dbclient: {}}});
+``` 
+
+我们现在使用bearcat-dao来处理数据库操作（缓存操作）, 因此dbclient可以是一个空的对象, 为了与pomelo-sync进行兼容(pomelo-sync里要求dbclient必须存在)  
+
+然后在你应用程序的 app/dao/mapping 目录下面, 你可以编写这样的mappings  
+
+helloSync.js
+```
+var bearcat = require('bearcat');
+var helloSync = {};
+
+module.exports = helloSync;
+
+helloSync.hello = function(dbclient, val, cb) {
+	var helloService = bearcat.getBean('hello'); // 通过bearcat管理的helloService bean, 拿到它直接调用里面的doHello方法
+	return helloService.doHello(val, cb);
+}
+```
+
+添加 pomelo-sync exec 调用  
+```
+app.get('sync').exec('helloSync.hello', helloObj.id, helloObj);	
+```
+
+参考:  
+* [pomelo-sync](https://github.com/NetEase/pomelo-sync)
+* [pomelo-sync-plugin](https://github.com/NetEase/pomelo-sync-plugin)
+
+## Examples
+- [bearcat-todo](https://github.com/bearcatnode/todo) 
+the tutorial is [bearcat-todo-tutorial](https://github.com/bearcatnode/bearcat/wiki/web-mvc-todo)  
