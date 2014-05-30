@@ -189,6 +189,12 @@ references:
 * [pomelo-sync](https://github.com/NetEase/pomelo-sync)
 * [pomelo-sync-plugin](https://github.com/NetEase/pomelo-sync-plugin)
 
+## Enable Debug Mode
+run with BEARCAT_DEBUG flag true  
+```
+BEARCAT_DEBUG=true node xxx.js
+```
+
 ## Examples
 - [bearcat-todo](https://github.com/bearcatnode/todo) 
 the tutorial is [bearcat-todo-tutorial](https://github.com/bearcatnode/bearcat/wiki/web-mvc-todo)  

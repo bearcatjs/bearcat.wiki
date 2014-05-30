@@ -190,6 +190,12 @@ app.get('sync').exec('helloSync.hello', helloObj.id, helloObj);
 * [pomelo-sync](https://github.com/NetEase/pomelo-sync)
 * [pomelo-sync-plugin](https://github.com/NetEase/pomelo-sync-plugin)
 
-## Examples
+## 开启 Debug 模式
+跑node应用时带上BEARCAT_DEBUG为true
+```
+BEARCAT_DEBUG=true node xxx.js
+```
+
+## 例子
 - [bearcat-todo](https://github.com/bearcatnode/todo) 
 the tutorial is [bearcat-todo-tutorial](https://github.com/bearcatnode/bearcat/wiki/web-mvc-todo)  
