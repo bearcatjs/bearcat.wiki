@@ -2,7 +2,7 @@
 Configuration metadata contains a lot of configuration information, including constructor arguments, property values, and container-specific information such as initialization method, static factory method name, and so on.  
 
 ## Configuration Style
-In Bearcat, configuration metadata can be written in JSON-style configuration file like context.json for example, or it can be written in the code file with POJOs. The only difference between these two styles is that code-based meta's ***func*** attribute must be ***Function*** specified by the constructor function of the bean, and the configuration-file-based meta's ***func*** attribute is a ***String*** to specify the location of the constructor function.  
+In Bearcat, configuration metadata can be written in JSON-style configuration file like context.json for example, or it can be written in the code file with POJOs. The only difference between these two styles is that code-based meta's ***func*** attribute must be ***Function*** specified by the constructor function of the bean, and the configuration-file-based meta's ***func*** attribute is a ***String*** to specify the relative location of node.js file path that contains the constructor function.  
 
 code-based meta  
 car.js
