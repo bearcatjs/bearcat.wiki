@@ -19,6 +19,7 @@ Reference
 * [Configuration metadata in details](wiki/Configuration-metadata-in-details) 
 * [Data access](wiki/Data-access)
 * [Remote service](wiki/Remote-service)
+* [Hot reload codes](wiki/Hot-reload)
 * Bearcat In Action
  - [Web mvc todo](wiki/web-mvc-todo)  
  - [Realtime app chatofpomelo](wiki/realtime-app-chatofpomelo)  
