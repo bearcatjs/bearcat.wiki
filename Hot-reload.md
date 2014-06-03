@@ -43,3 +43,5 @@ node app --hpath=xxx
 ```
 
 * Current verision of bearcat uses ***fs.watch*** to implement watching directory, therefore, it only watch the first level of directory, when you add a sub-directory to the hot directory, hot reload will be failed, it is not supported now
+
+* Avoid using gloal var in file, require by relative path when doing hot reload, because all of these are tightly coupled
