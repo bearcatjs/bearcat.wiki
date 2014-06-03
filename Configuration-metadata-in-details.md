@@ -81,4 +81,5 @@ Context attribute is written in context.json like file
 * name : specify the name of the project or library  
 * beans : specify the beans metadata definitions to be managed in the container  
 * scan : scan paths for auto-wired code-based metadata beans  
+* imports : an array defines imported context.json paths  
 * dependencies : specify the beans from the dependency module to be managed in the container  
