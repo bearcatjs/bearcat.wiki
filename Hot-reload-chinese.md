@@ -44,3 +44,9 @@ node app --hpath=xxx
 * 目前版本的bearcat是通过 fs.watch 来进行监听文件夹实现的, 因此只支持监听一级目录的文件改变, 比如当你向 hot 文件夹内更新了一个文件夹时, 这样热更新就会出现问题  
 
 * 热更新时避免使用全局变量(文件内), 相对路径的require, 因为这些都是耦合依赖的
+
+## 例子
+* [bearcat hot reload](https://github.com/bearcatnode/bearcat/tree/master/examples/hot_reload)
+
+## 总结
+* 松耦合的系统才能很好的进行热更新, Bearcat 通过 IoC 对系统内的对象进行了解偶, 对象间不直接依赖在一起, 对象们通过bearcat变成一个统一完整的整体, 这也使得对系统内部分对象动态更新成为了可能
