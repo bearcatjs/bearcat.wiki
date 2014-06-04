@@ -83,3 +83,9 @@ Context attribute is written in context.json like file
 * scan : scan paths for auto-wired code-based metadata beans  
 * imports : an array defines imported context.json paths  
 * dependencies : specify the beans from the dependency module to be managed in the container  
+* namespace : specify the namespace of beans defined in context.json configuration metadatas
+in bearcat, the actual id will be ***namespace:id***  
+therefore, when you use dependency injection or getBean, you should add the namespace  
+```
+namespace:id
+```
