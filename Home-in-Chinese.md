@@ -21,3 +21,8 @@
  - [web mvc todo](web-mvc-todo-chinese)  
  - [实时app chatofpomelo](realtime-app-chatofpomelo-chinese)  
 * [常见问题](常见问题)
+
+文章  
+------------------
+* [当ioc遇见了nodejs-infoq](http://www.infoq.com/cn/articles/ioc-meet-nodejs)
+
