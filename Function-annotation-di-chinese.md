@@ -108,5 +108,5 @@ var Car = function($engine) {
 ```
 
 ### 参考
-* [例子](https://github.com/bearcatnode/bearcat/tree/master/examples/simple_function_annotation)
+* [$命名注入配置例子](https://github.com/bearcatnode/bearcat/tree/master/examples/simple_function_annotation)
 * [bearcat-todo](https://github.com/bearcatnode/todo/tree/funcAnnotation)
