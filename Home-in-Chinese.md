@@ -14,6 +14,7 @@
  - [面向切面编程](面向切面编程) 
  - [一致性配置](一致性配置) 
 * [配置元数据详解](配置元数据详解) 
+* [$命名的变量依赖注入](Function-annotation-di-chinese)
 * [DAO 数据访问](Data-access-chinese)
 * [Remote 服务](Remote-service-chinese)
 * [代码热更新](Hot-reload-chinese)

@@ -17,6 +17,7 @@ Reference
  - [Aspect Object Programming](wiki/Aspect-Object-Programming) 
  - [Consistent configuration](wiki/Consistent-configuration) 
 * [Configuration metadata in details](wiki/Configuration-metadata-in-details) 
+* [Function annotation expressed DI](Function-annotation-di)
 * [Data access](wiki/Data-access)
 * [Remote service](wiki/Remote-service)
 * [Hot reload codes](wiki/Hot-reload)

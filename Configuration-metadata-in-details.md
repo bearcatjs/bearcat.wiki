@@ -45,6 +45,32 @@ context.json
 }
 ```
 
+Since bearcat 0.2.10, bearcat supports function annotation based on $ named parameters, developers can write ***$id***, ***$scope***, ***$engine*** to express the configuration and dependencies to bearcat  
+
+app/car.js (car.js under the app directory)
+```
+var Car = function() {
+	this.$id = "car"; // id car
+}
+
+Car.prototype.run = function() {
+	console.log('run car...');
+	return 'car';
+}
+
+module.exports = Car;
+```
+
+context.json
+```
+{
+	"name": "simple",
+	"scan": "app"
+}
+```
+
+more information can be referred to [Function annotation expressed di](Function-annotation-di)
+
 ## Configuration attribute
 
 ### Bean attribute

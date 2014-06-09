@@ -6,11 +6,13 @@
 npm install bearcat --save
 ```
 
-* 编写简单的 POJOs  
-helloBearcat.js
+* 编写简单的 POJOs 
+创建app文件夹, 在该文件夹内编写helloBearcat.js   
+app/helloBearcat.js  
 ```
 var HelloBearcat = function() {
-
+	// $ based parameters annotation defines POJO id
+	this.$id = "helloBearcat";
 }
 
 HelloBearcat.prototype.hello = function() {
@@ -25,20 +27,17 @@ context.json
 ```
 {
 	"name": "helloBearcat",
-	"beans": [{
-		"id": "helloBearcat",
-		"func": "helloBearcat"
-	}]
+	"scan": "app"
 }
 ```
 
 * 编写主函数来把helloBearcat应用程序跑起来
 app.js
 ```
-var Bearcat = require('bearcat');
+var bearcat = require('bearcat');
 var contextPath = require.resolve('./context.json');
 
-var bearcat = Bearcat.createApp([contextPath]);
+bearcat.createApp([contextPath]);
 bearcat.start(function(){
    var helloBearcat = bearcat.getBean('helloBearcat');
    helloBearcat.hello();
