@@ -84,7 +84,7 @@ $scope specifies the scope of the POJO
 ```
 
 * constructor-based DI
-in constructor function arguments, the argument with ***$*** ahead means injecting a ***bean***, arguments without ***$*** ahead mean injecting ***variable***, inject a value in constructor is not supported  
+in constructor function arguments, the argument with ***$*** ahead means injecting a ***bean***, parameter string after $ specifies the bean id, arguments without ***$*** ahead mean injecting ***variable***, inject a value in constructor is not supported  
 ```
 var Car = function($engine, num) {
 		
@@ -92,7 +92,7 @@ var Car = function($engine, num) {
 ```
 
 * object-properties-based DI
-in object properties, properties with ***$*** ahead	 means injecting ***bean***, with ***$V*** ahead mean inject values, without ***$*** ahead are normal properties  
+in object properties, properties with ***$*** ahead	 means injecting ***bean***, parameter string after $ specifies the bean id ,with ***$V*** ahead mean inject values, without ***$*** ahead are normal properties  
 ```
 var Car = function() {
 	this.$id = "car";
@@ -100,12 +100,20 @@ var Car = function() {
 }
 ```
 
-***Note***: when ***$*** ahead object properties are already in constructor arguments, it means a constructor-based DI  
+***Note***: 
+1: when ***$*** ahead object properties are already in constructor arguments, it means a constructor-based DI  
 ```
 var Car = function($engine) {
 	this.$engine = $engine; // constructor-based DI
 }
 ```
+
+2: when need to inject a namespace bean, use ***$N*** based parameter  
+```
+this.$Ncar = "app:car";
+```
+
+now the parameter string after $ do not mean a bean id, the target ref is defined on the right after the ***=***, with namespace:bean id  
 
 ### References
 * [function_annotation_examples](https://github.com/bearcatnode/bearcat/tree/master/examples/simple_function_annotation)
