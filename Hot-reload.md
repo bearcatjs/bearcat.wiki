@@ -29,6 +29,35 @@ module.exports = {
 
 Because bearcat updates the ***prototype***, the updated files need to provide the updated bean's ***id*** and ***func***, to imply which bean need to be updated and the newest prototype function definitions.    
 
+## $ annoatation codes hot reload
+If you use $ annoatation to declare the meta configurations, there is no need to exports an ***id*** and ***func***, hot codes is the same as what you use $ annoatation declares  
+
+bus.js
+```
+var Bus = function() {
+	this.$id = "bus";
+}
+
+Bus.prototype.run = function() {
+	return 'bus';
+}
+
+module.exports = Bus;
+```
+
+hot/bus.js
+```
+var Bus = function() {
+	this.$id = "bus";
+}
+
+Bus.prototype.run = function() {
+	return 'bus hot';
+}
+
+module.exports = Bus;
+```
+
 ***Note***:  
 * To change the default watch directory, you can start your app with ***hpath*** arguments to specify the hot reload watch directory
 

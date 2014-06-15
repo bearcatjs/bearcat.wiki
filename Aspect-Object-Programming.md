@@ -113,3 +113,41 @@ Aspect.prototype.doAroundRuntime = function(target, method, num, next) {
 	});
 }
 ```
+
+## Aspect $ annotation
+Besides configuring Aspect by context.json, also can use $ annotation  
+Aspect is also a bean, to enable $ annotation, needs to configure in constructor as follows:  
+```
+this.$aop = true;
+```
+
+Every method in Aspect's prototype can be an advice, to be an advice, you just declare the pointcut like this:  
+```
+var $pointcut = "pointcut expression";
+```
+
+order, runtime can also be declared as follows:  
+```
+var $order = 1;
+var $runtime = true;
+```
+
+a simple aspect example  
+```
+var Aspect = function() {
+	this.$id = "aspect";
+	this.$aop = true;
+}
+
+module.exports = Aspect;
+
+Aspect.prototype.doBefore = function(next) {
+	var $pointcut = "before:.*?runBefore";
+	var $order = 10;
+
+	console.log('Aspect doBefore');
+	next();
+}
+```
+
+[aop_annoation examples](https://github.com/bearcatnode/bearcat/tree/master/examples/aop_annotation)

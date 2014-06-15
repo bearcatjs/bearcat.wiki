@@ -28,6 +28,35 @@ module.exports = {
 
 由于更新的是 prototype, 因此更新的文件需要提供更新 bean 的 ***id*** 和 ***func***, 来指明需要更新bearcat IoC容器中的哪个bean以及最新的方法定义.  
 
+## $ 注解下代码热更新
+如果采用构造函数内 $ 自描述的方式进行配置, 那么就无需 exports 一个 ***id***, ***func*** 的对象, hot 的代码和原来已$注解描述的代码一致, 无需修改  
+
+bus.js
+```
+var Bus = function() {
+	this.$id = "bus";
+}
+
+Bus.prototype.run = function() {
+	return 'bus';
+}
+
+module.exports = Bus;
+```
+
+hot/bus.js
+```
+var Bus = function() {
+	this.$id = "bus";
+}
+
+Bus.prototype.run = function() {
+	return 'bus hot';
+}
+
+module.exports = Bus;
+```
+
 ***注意点***:  
 * 改变默认监听的文件夹, 可以通过启动时带上 hpath 目录来进行指定  
 
