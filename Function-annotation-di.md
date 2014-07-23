@@ -118,3 +118,6 @@ now the parameter string after $ do not mean a bean id, the target ref is define
 ### References
 * [function_annotation_examples](https://github.com/bearcatnode/bearcat/tree/master/examples/simple_function_annotation)
 * [bearcat-todo](https://github.com/bearcatnode/todo/tree/funcAnnotation)
+
+### Note
+use process.env.BEARCAT_ANNOTATION = 'off'; to shutoff bearcat use $ function annotation

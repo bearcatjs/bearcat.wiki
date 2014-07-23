@@ -80,3 +80,6 @@ node app --hpath=xxx
 
 ## Conclusion
 * Loosely coupled system makes it easy to hot reload part of codes, Bearcat uses IoC to decouple the dependency of objects
+
+## Note
+enable process.env.BEARCAT_HOT = 'off'; to shutoff bearcat hot reload code function, will not watch hot reload path

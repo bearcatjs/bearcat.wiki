@@ -117,3 +117,6 @@ this.$Ncar = "app:car";
 ### 参考
 * [$命名注入配置例子](https://github.com/bearcatnode/bearcat/tree/master/examples/simple_function_annotation)
 * [bearcat-todo](https://github.com/bearcatnode/todo/tree/funcAnnotation)
+
+### 注意
+使用 process.env.BEARCAT_ANNOTATION = 'off'; 关闭bearcat对function $注解的支持

@@ -115,3 +115,9 @@ therefore, when you use dependency injection or getBean, you should add the name
 ```
 namespace:id
 ```
+
+### node.js Env attribute
+node.js env attribute can be used to shutoff some bearcat functions   
+* process.env.BEARCAT_LOGGER = 'off'; shutoff pomelo-logger use config/log4js.json configuration
+* process.env.BEARCAT_HOT = 'off'; shutoff bearcat hot reload code function, will not watch hot reload path
+* process.env.BEARCAT_ANNOTATION = 'off'; shutoff bearcat use $ function annotation

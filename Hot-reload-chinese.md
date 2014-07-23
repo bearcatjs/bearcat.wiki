@@ -79,3 +79,6 @@ node app --hpath=xxx
 
 ## 总结
 * 松耦合的系统才能很好的进行热更新, Bearcat 通过 IoC 对系统内的对象进行了解偶, 对象间不直接依赖在一起, 对象们通过bearcat变成一个统一完整的整体, 这也使得对系统内部分对象动态更新成为了可能
+
+## 注意
+使用 process.env.BEARCAT_HOT = 'off'; 来关闭bearcat热更新功能, 不会对hot reload path进行监控 
