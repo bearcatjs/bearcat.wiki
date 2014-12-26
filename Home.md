@@ -1,6 +1,8 @@
 <br/>
+最新文档还请到官网 [bearcatjs.org](http://bearcatjs.org/)
 ***[中文文档](wiki/Home-in-Chinese)***
 
+latest doc please visit [bearcatjs.org](http://bearcatjs.org/)
 Getting Started
 ----------------
 
